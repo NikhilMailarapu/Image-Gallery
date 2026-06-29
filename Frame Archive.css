@@ -1,0 +1,340 @@
+@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Caveat:wght@400;700&family=Lobster&family=Monoton&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display+SC:ital,wght@0,400;0,700;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Roboto:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+Pro:ital,wght@0,400;0,700;1,700&family=Work+Sans:ital,wght@0,400;0,700;1,700&display=swap');
+
+:root {
+    --surface: #EDF0EE;
+    --panel: #F6F7F5;
+    --grid-line: #C9CFC9;
+    --ink: #201E1A;
+    --ink-dim: #6E7269;
+    --accent: #D7263D;
+    --accent-soft: rgba(215, 38, 61, 0.08);
+    --dark: #1C1A17;
+}
+
+body {
+    background:
+        linear-gradient(var(--surface), var(--surface)),
+        repeating-linear-gradient(0deg, var(--grid-line) 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 32px);
+    background-blend-mode: normal, multiply, multiply;
+    color: var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- sprocket strip, the recurring film-edge motif ---------- */
+.sprockets {
+    height: 12px;
+    background-color: var(--grid-line);
+    background-image: radial-gradient(circle, var(--surface) 2.4px, transparent 2.5px);
+    background-size: 20px 12px;
+    background-position: 10px center;
+}
+
+/* ---------- header ---------- */
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    margin-top: 24px;
+}
+
+.gallery-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 6vw, 52px);
+    letter-spacing: -0.01em;
+    margin: 6px 0 8px;
+}
+
+.gallery-heading-subpart {
+    color: var(--accent);
+}
+
+.sub {
+    color: var(--ink-dim);
+    font-size: 13px;
+    max-width: 52ch;
+    line-height: 1.5;
+}
+
+/* ---------- filter tabs ---------- */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 8px 0 16px;
+}
+
+.tab {
+    background: var(--panel);
+    border: 1px solid var(--grid-line);
+    color: var(--ink-dim);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color .25s ease, border-color .25s ease, background .25s ease;
+    white-space: nowrap;
+    margin: 0 8px 8px 0;
+}
+
+.tab:hover {
+    color: var(--ink);
+    border-color: var(--ink-dim);
+}
+
+.tab.active {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.tab:focus-visible,
+.frame:focus-visible,
+.lb-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------- gallery frames (sit inside Bootstrap's .col-*) ---------- */
+.frame-col {
+    margin-bottom: 6px;
+    transition: opacity .35s ease, transform .35s ease;
+}
+
+.frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--panel);
+    border: 1px solid var(--grid-line);
+    cursor: pointer;
+    overflow: hidden;
+    transition: opacity .35s ease, transform .35s ease;
+}
+
+.frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(78%) contrast(1.04) brightness(0.94);
+    transition: filter .55s ease, transform .55s ease;
+}
+
+.frame:hover img,
+.frame:focus-visible img {
+    filter: grayscale(0%) contrast(1) brightness(1);
+    transform: scale(1.045);
+}
+
+/* the grease-pencil "select" ring — signature hover mark */
+.frame::after {
+    content: '';
+    position: absolute;
+    inset: -9px;
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0;
+    transform: rotate(-2deg) scale(0.92);
+    transition: opacity .3s ease, transform .3s ease;
+    pointer-events: none;
+}
+
+.frame:hover::after,
+.frame:focus-visible::after {
+    opacity: 1;
+    transform: rotate(-2deg) scale(1);
+}
+
+.stamp {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: var(--dark);
+    color: #EDE6DC;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    padding: 2px 6px;
+    z-index: 2;
+}
+
+.stamp::before {
+    content: 'N° ';
+    color: var(--accent);
+}
+
+.caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px 10px 8px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+    color: #F2EEE5;
+    transform: translateY(100%);
+    transition: transform .3s ease;
+    z-index: 2;
+}
+
+.frame:hover .caption,
+.frame:focus-visible .caption {
+    transform: translateY(0);
+}
+
+.caption .t {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    display: block;
+}
+
+.caption .c {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #CFC8BC;
+}
+
+/* hidden state for filtering */
+.frame-col.hidden {
+    opacity: 0;
+    transform: scale(0.85);
+    pointer-events: none;
+}
+
+footer {
+    display: block;
+    padding: 10px 0 32px;
+    color: var(--ink-dim);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+
+/* ============== LIGHTBOX (Bootstrap 4 modal, themed) ============== */
+.modal-backdrop.show {
+    opacity: 0.93;
+    background: #14120F;
+}
+
+.lb-content {
+    background: #1C1A17;
+    border: none;
+    border-radius: 0;
+}
+
+.modal-header,
+.modal-footer {
+    padding: 14px 20px;
+}
+
+.lb-count {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+}
+
+.lb-close {
+    background: transparent;
+    border: none;
+    color: #CFC8BC;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.lb-close:hover {
+    color: var(--accent);
+}
+
+.modal-body {
+    min-height: 50vh;
+}
+
+#lightboxImg {
+    max-width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border: 1px solid #3A352C;
+    background: #100F0D;
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+#lightboxImg.show {
+    opacity: 1;
+}
+
+.lb-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: transparent;
+    color: #F2EEE5;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .25s ease, color .25s ease, transform .15s ease;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+}
+
+.lb-btn:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.lb-btn:active {
+    transform: translateY(-50%) scale(0.92);
+}
+
+.lb-prev {
+    left: 8px;
+}
+
+.lb-next {
+    right: 8px;
+}
+
+.lb-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #EDE6DC;
+}
+
+.lb-cat {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9C9587;
+    margin-top: 3px;
+}
+
+/* Bootstrap 4 has no modal-fullscreen-sm-down utility, so we fake it for phones */
+@media (max-width: 575.98px) {
+    #lightboxModal .modal-dialog {
+        margin: 0;
+        max-width: 100%;
+        height: 100%;
+    }
+
+    #lightboxModal .modal-content {
+        height: 100%;
+        border-radius: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <title>Contact Sheet — Gallery</title>
+</head>
+
+<body>
+    <div class="gallery-bg-container">
+
+        <div class="sprockets"></div>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="eyebrow">Contact Sheet · Vol. 03</div>
+                    <h1 class="gallery-heading">
+                        Frame <span class="gallery-heading-subpart">Archive</span>
+                    </h1>
+                    <p class="sub">24 frames across six rolls. Hover a frame to let it develop — click to view the full exposure.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="sprockets"></div>
+
+        <!-- Filter tabs: data-cat must match the data-cat used on each .frame below -->
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="filters" id="filters" aria-label="Filter by category">
+                        <button type="button" class="tab active" data-cat="All">All</button>
+                        <button type="button" class="tab" data-cat="Nature">Nature</button>
+                        <button type="button" class="tab" data-cat="Architecture">Architecture</button>
+                        <button type="button" class="tab" data-cat="Travel">Travel</button>
+                        <button type="button" class="tab" data-cat="Portrait">Portrait</button>
+                        <button type="button" class="tab" data-cat="Food">Food</button>
+                        <button type="button" class="tab" data-cat="Street">Street</button>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!--
+            Bootstrap's grid breakpoints control frames-per-row:
+            col-6    -> 2 per row  below 576px   (xs)
+            col-sm-4 -> 3 per row  from 576px    (sm)
+            col-md-3 -> 4 per row  from 768px    (md)
+            col-lg-3 -> 4 per row  from 992px    (lg)
+            col-xl-2 -> 6 per row  from 1200px   (xl)
+
+            Each frame is written out by hand below so the image links live
+            directly in the HTML. For every frame, fill in:
+              - the <img src="">   -> thumbnail shown in the grid
+              - the data-full=""   -> full-size image shown in the lightbox
+            Both can point to the same file if you don't have separate sizes.
+        -->
+        <div class="container-fluid">
+            <div class="row" id="gallery">
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Nature">
+                    <div class="frame" data-cat="Nature" data-frame="001" data-full="" tabindex="0" role="button" aria-label="View frame 001, Treeline, Nature">
+                        <span class="stamp">001</span>
+                        <img src="https://cdn.mos.cms.futurecdn.net/3tu26JwzSqHRTNaqnE9AYV.jpg" alt="Treeline — Nature" loading="lazy">
+                        <div class="caption"><span class="t">Treeline</span><span class="c">Nature</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Architecture">
+                    <div class="frame" data-cat="Architecture" data-frame="002" data-full="" tabindex="0" role="button" aria-label="View frame 002, Glass and Steel, Architecture">
+                        <span class="stamp">002</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpAFY8JqzkvHOcrHawvsHvUj1m9h_U_ElHNg&s" alt="Glass & Steel — Architecture" loading="lazy">
+                        <div class="caption"><span class="t">Glass &amp; Steel</span><span class="c">Architecture</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Travel">
+                    <div class="frame" data-cat="Travel" data-frame="003" data-full="" tabindex="0" role="button" aria-label="View frame 003, Departure Gate, Travel">
+                        <span class="stamp">003</span>
+                        <img src="https://thumbs.dreamstime.com/b/london-united-kingdom-february-passengers-walking-departure-hall-building-to-gate-desk-their-flight-luton-airport-ltn-163611605.jpg" alt="Departure Gate — Travel" loading="lazy">
+                        <div class="caption"><span class="t">Departure Gate</span><span class="c">Travel</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Portrait">
+                    <div class="frame" data-cat="Portrait" data-frame="004" data-full="" tabindex="0" role="button" aria-label="View frame 004, Half Light, Portrait">
+                        <span class="stamp">004</span>
+                        <img src="https://media.istockphoto.com/id/1502565643/photo/women-with-half-of-face-in-dark.jpg?s=612x612&w=0&k=20&c=qJQDJWzMaQUf6ULUH9JP_9TlqXJhROA_5hSPACTjBwI=" alt="Half Light — Portrait" loading="lazy">
+                        <div class="caption"><span class="t">Half Light</span><span class="c">Portrait</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Food">
+                    <div class="frame" data-cat="Food" data-frame="005" data-full="" tabindex="0" role="button" aria-label="View frame 005, Morning Bread, Food">
+                        <span class="stamp">005</span>
+                        <img src="https://i.ytimg.com/vi/Li3ztRXYFdk/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDVlFDVyJUZC1EmOk__lksTa5LC5Q" alt="Morning Bread — Food" loading="lazy">
+                        <div class="caption"><span class="t">Morning Bread</span><span class="c">Food</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Street">
+                    <div class="frame" data-cat="Street" data-frame="006" data-full="" tabindex="0" role="button" aria-label="View frame 006, Crosswalk, Street">
+                        <span class="stamp">006</span>
+                        <img src="https://th-thumbnailer.cdn-si-edu.com/H223YRmuzPnVC8F3Uii43j6bvt8=/fit-in/1600x0/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer/30/15/3015dc19-dd2f-430f-8913-4af9b7a99e2c/abbey_road.jpg" alt="Crosswalk — Street" loading="lazy">
+                        <div class="caption"><span class="t">Crosswalk</span><span class="c">Street</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Nature">
+                    <div class="frame" data-cat="Nature" data-frame="007" data-full="" tabindex="0" role="button" aria-label="View frame 007, Low Tide, Nature">
+                        <span class="stamp">007</span>
+                        <img src="https://www.shutterstock.com/image-photo/girl-walking-on-rocky-shore-260nw-2676166193.jpg" alt="Low Tide — Nature" loading="lazy">
+                        <div class="caption"><span class="t">Low Tide</span><span class="c">Nature</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Architecture">
+                    <div class="frame" data-cat="Architecture" data-frame="008" data-full="" tabindex="0" role="button" aria-label="View frame 008, Stairwell, Architecture">
+                        <span class="stamp">008</span>
+                        <img src="https://media.architonic.com/s-on/7000816/content/architecture-in-ascendance--innovative-staircase-design_content_b53f265f.jpeg?width=945&format=webp&quality=90" alt="Stairwell — Architecture" loading="lazy">
+                        <div class="caption"><span class="t">Stairwell</span><span class="c">Architecture</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Travel">
+                    <div class="frame" data-cat="Travel" data-frame="009" data-full="" tabindex="0" role="button" aria-label="View frame 009, Coastal Road, Travel">
+                        <span class="stamp">009</span>
+                        <img src="https://cf-img-a-in.tosshub.com/sites/visualstory/wp/2023/06/GettyImages-1319073187.jpg?size=*:900" alt="Coastal Road — Travel" loading="lazy">
+                        <div class="caption"><span class="t">Coastal Road</span><span class="c">Travel</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Portrait">
+                    <div class="frame" data-cat="Portrait" data-frame="010" data-full="" tabindex="0" role="button" aria-label="View frame 010, Quiet Gaze, Portrait">
+                        <span class="stamp">010</span>
+                        <img src="https://cdn11.bigcommerce.com/s-x49po/images/stencil/1500x1500/products/140553/307542/handmade%2Fdownscaled%2Fh_42bg7gokofe_2000x2000__02243.1773828453.jpg?c=2" alt="Quiet Gaze — Portrait" loading="lazy">
+                        <div class="caption"><span class="t">Quiet Gaze</span><span class="c">Portrait</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Food">
+                    <div class="frame" data-cat="Food" data-frame="011" data-full="" tabindex="0" role="button" aria-label="View frame 011, Citrus, Food">
+                        <span class="stamp">011</span>
+                        <img src="https://cdn.firstcry.com/education/2022/11/29120033/Citrus-Fruits-Names-for-Preschoolers-and-Kids.jpg" alt="Citrus — Food" loading="lazy">
+                        <div class="caption"><span class="t">Citrus</span><span class="c">Food</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Street">
+                    <div class="frame" data-cat="Street" data-frame="012" data-full="" tabindex="0" role="button" aria-label="View frame 012, Rain Check, Street">
+                        <span class="stamp">012</span>
+                        <img src="https://images.goodreturns.in/img/2026/06/imdweather6-1781301524.jpeg" alt="Rain Check — Street" loading="lazy">
+                        <div class="caption"><span class="t">Rain Check</span><span class="c">Street</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Nature">
+                    <div class="frame" data-cat="Nature" data-frame="013" data-full="" tabindex="0" role="button" aria-label="View frame 013, First Frost, Nature">
+                        <span class="stamp">013</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlJZ0Ob5c5TjYWd2slCsHZJIy6t7pzHhhWDA&s" alt="First Frost — Nature" loading="lazy">
+                        <div class="caption"><span class="t">First Frost</span><span class="c">Nature</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Architecture">
+                    <div class="frame" data-cat="Architecture" data-frame="014" data-full="" tabindex="0" role="button" aria-label="View frame 014, Facade Study, Architecture">
+                        <span class="stamp">014</span>
+                        <img src="https://cbe.berkeley.edu/wp-content/uploads/2020/07/facades-collage-screenshots.jpg" alt="Façade Study — Architecture" loading="lazy">
+                        <div class="caption"><span class="t">Façade Study</span><span class="c">Architecture</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Travel">
+                    <div class="frame" data-cat="Travel" data-frame="015" data-full="" tabindex="0" role="button" aria-label="View frame 015, Market Street, Travel">
+                        <span class="stamp">015</span>
+                        <img src="https://res.klook.com/image/upload/q_85/c_fill,w_750/v1768543380/dpm6pjeumgdxz17imja5.jpg" alt="Market Street — Travel" loading="lazy">
+                        <div class="caption"><span class="t">Market Street</span><span class="c">Travel</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Portrait">
+                    <div class="frame" data-cat="Portrait" data-frame="016" data-full="" tabindex="0" role="button" aria-label="View frame 016, Backstage, Portrait">
+                        <span class="stamp">016</span>
+                        <img src="https://media.gettyimages.com/id/1088109762/photo/film-studio.jpg?s=612x612&w=gi&k=20&c=A72rt8GB7Y3mDTLk2ih2DscQuay6Ao_ekk_BlrBeyKE=" alt="Backstage — Portrait" loading="lazy">
+                        <div class="caption"><span class="t">Backstage</span><span class="c">Portrait</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Food">
+                    <div class="frame" data-cat="Food" data-frame="017" data-full="" tabindex="0" role="button" aria-label="View frame 017, Slow Brew, Food">
+                        <span class="stamp">017</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSG4Gxlkj6cO5ru1gbQnKe1QAt01nnN6C69VQ&s" alt="Slow Brew — Food" loading="lazy">
+                        <div class="caption"><span class="t">Slow Brew</span><span class="c">Food</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Street">
+                    <div class="frame" data-cat="Street" data-frame="018" data-full="" tabindex="0" role="button" aria-label="View frame 018, Corner Store, Street">
+                        <span class="stamp">018</span>
+                        <img src="https://img.atlasobscura.com/ivASeNySbBZMuPV6NojENS2dq1H_2s6odMFCTKmhX7E/rt:fit/w:1280/q:81/sm:1/scp:1/ar:1/aHR0cHM6Ly9hdGxh/cy1kZXYuczMuYW1h/em9uYXdzLmNvbS91/cGxvYWRzL2Fzc2V0/cy9hODI3ZDJjNjQ5/ZWRmNjc1N2VfMzAy/NjE5NzE1Nl9kOTI2/ZmUwZTY4X2IuanBn.jpg" alt="Corner Store — Street" loading="lazy">
+                        <div class="caption"><span class="t">Corner Store</span><span class="c">Street</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Nature">
+                    <div class="frame" data-cat="Nature" data-frame="019" data-full="" tabindex="0" role="button" aria-label="View frame 019, Canyon Light, Nature">
+                        <span class="stamp">019</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfXRfwR_bJqAwHFcBsIOhU_PmOZSvqmcl3-A&s" alt="Canyon Light — Nature" loading="lazy">
+                        <div class="caption"><span class="t">Canyon Light</span><span class="c">Nature</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Architecture">
+                    <div class="frame" data-cat="Architecture" data-frame="020" data-full="" tabindex="0" role="button" aria-label="View frame 020, Concrete Bloom, Architecture">
+                        <span class="stamp">020</span>
+                        <img src="https://images.adsttc.com/media/images/6762/c4a9/40f1/5700/0198/8e6c/newsletter/BLOOMARCHITECTURE_KepWest_Hiroyuki_oki__64_.jpg?1734526803" alt="Concrete Bloom — Architecture" loading="lazy">
+                        <div class="caption"><span class="t">Concrete Bloom</span><span class="c">Architecture</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Travel">
+                    <div class="frame" data-cat="Travel" data-frame="021" data-full="" tabindex="0" role="button" aria-label="View frame 021, Night Train, Travel">
+                        <span class="stamp">021</span>
+                        <img src="https://www.passportandpixels.com/wp-content/uploads/2017/01/Night-Train-21_pp.jpg" alt="Night Train — Travel" loading="lazy">
+                        <div class="caption"><span class="t">Night Train</span><span class="c">Travel</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Portrait">
+                    <div class="frame" data-cat="Portrait" data-frame="022" data-full="" tabindex="0" role="button" aria-label="View frame 022, Window Seat, Portrait">
+                        <span class="stamp">022</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDYfv7KWFzqBmZ4qIx2zTyGiLJIkPduvtMLw&s" alt="Window Seat — Portrait" loading="lazy">
+                        <div class="caption"><span class="t">Window Seat</span><span class="c">Portrait</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Food">
+                    <div class="frame" data-cat="Food" data-frame="023" data-full="" tabindex="0" role="button" aria-label="View frame 023, Harvest Table, Food">
+                        <span class="stamp">023</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNNPYFz6gCgaeaft-u2POGf-6sezGpviRldA&s" alt="Harvest Table — Food" loading="lazy">
+                        <div class="caption"><span class="t">Harvest Table</span><span class="c">Food</span></div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2 frame-col" data-cat="Street">
+                    <div class="frame" data-cat="Street" data-frame="024" data-full="" tabindex="0" role="button" aria-label="View frame 024, Late Shift, Street">
+                        <span class="stamp">024</span>
+                        <img src="https://i.redd.it/qt3o0fftud861.jpg" alt="Late Shift — Street" loading="lazy">
+                        <div class="caption"><span class="t">Late Shift</span><span class="c">Street</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="sprockets"></div>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <footer>Light table view · use ← → to navigate an open frame, Esc to close.</footer>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!--
+        Lightbox: standard Bootstrap 4 modal markup.
+        On phones (below 576px) style.css stretches it full-screen;
+        modal-xl gives it a wide centered dialog from 1200px up.
+    -->
+    <div class="modal fade" id="lightboxModal" tabindex="-1" role="dialog" aria-hidden="true" aria-label="Frame viewer">
+        <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+            <div class="modal-content lb-content">
+                <div class="modal-header border-0">
+                    <span class="lb-count" id="lbCount"></span>
+                    <button type="button" class="lb-close" data-dismiss="modal" aria-label="Close">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="modal-body d-flex align-items-center justify-content-center position-relative">
+                    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous frame">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <img id="lightboxImg" src="" alt="" />
+                    <button class="lb-btn lb-next" id="lbNext" aria-label="Next frame">
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="modal-footer border-0 flex-column">
+                    <span class="lb-title" id="lbTitle"></span>
+                    <span class="lb-cat" id="lbCat"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
